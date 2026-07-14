@@ -72,6 +72,16 @@ public class EtudiantController {
     }
 
     @GetMapping("/etudiants")
+    @Operation(
+            summary = "Liste Etudiant",
+            description = "Lister des étudiant de la base de donnée",
+            responses = {
+                    @ApiResponse(
+                            responseCode = "200",
+                            description = "Lites de étudiant fourni"
+                    )
+            }
+    )
     public ResponseEntity<?> liste(){
         return ResponseEntity.ok(etudiantService.lister());
     }
@@ -96,7 +106,7 @@ public class EtudiantController {
         return ResponseEntity.ok(etudiantService.modifier(etudiant,id));
     }
 
-    @GetMapping("/etydiants/{id}")
+    @GetMapping("/etudiants/{id}")
     @Operation(
             summary = "Recherche Etudiant",
             description = "Rechercher un etudiant par son id"
@@ -104,6 +114,9 @@ public class EtudiantController {
     public ResponseEntity<?> etudiantPar_Id(
             @Parameter(description = "Identifiant de l'etudiant à rechercher",example = "1")
             @PathVariable Long id){
+        if (etudiantRepository.existsById(id)){
+            return ResponseEntity.status(HttpStatus.NO_CONTENT).body("Etudiant  avec cet email introuvable");
+        }
         return ResponseEntity.ok(etudiantService.etudiantParId(id));
     }
 
@@ -121,6 +134,7 @@ public class EtudiantController {
     public void supprimer(
             @Parameter(description = "Identifiant de l'etudiant à supprimer",example = "1")
             @PathVariable Long id){
+
         etudiantService.supprimer(id);
     }
 
