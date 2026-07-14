@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: Evaluation
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${DB_URLL}
+    password: ${DB_PASSWORD}
+    username: ${DB_USERNAME}
+
+  jpa:
+    hibernate:
+      ddl-auto: create
